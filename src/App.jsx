@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Upload from "./Upload.jsx";
 import Results from "./Results.jsx";
+import Login from "./Login.jsx";
 import { auditInvoice, SAMPLES } from "./api.js";
 
 const STEPS = ["Extracting invoice data", "Matching FBR rules and SROs", "Checking math, formats and deadline"];
@@ -24,6 +25,7 @@ function Progress({ name }) {
 }
 
 export default function App() {
+  const [loggedIn, setLoggedIn] = useState(false);
   const [file, setFile] = useState(null);
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
@@ -37,12 +39,17 @@ export default function App() {
     }
   }
   const reset = () => { setFile(null); setResult(null); };
+  const logout = () => { reset(); setError(""); setLoggedIn(false); };
+
+  if (!loggedIn) return <Login onLogin={() => setLoggedIn(true)} />;
 
   return (
     <>
       <header className="top">
         <span className="logo">TaxLens</span>
         <span>FBR digital invoicing pre-check</span>
+        {/* disabled while an audit is running */}
+        <button onClick={logout} disabled={Boolean(file && !result)}>Log out</button>
       </header>
       <main>
         {!file && (
