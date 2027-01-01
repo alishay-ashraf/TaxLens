@@ -1,0 +1,10 @@
+@import "tailwindcss";
+body{background:#f4f6f9;color:#1B2A41;font-family:"IBM Plex Sans",system-ui,sans-serif}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 1px 3px #0f1c2e0f}
+.btn{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:8px;padding:0 16px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:#00C2CB;border-color:#00C2CB;color:#0F1C2E}
+.urdu{font-family:"Noto Nastaliq Urdu",serif;line-height:2.2}
+.intro{animation:fade 1.3s both}
+@keyframes fade{0%{opacity:0;transform:scale(.94)}40%,75%{opacity:1;transform:none}100%{opacity:0}}
+@media print{body{background:#fff}.card{box-shadow:none}}
